@@ -18,65 +18,10 @@ This system directly supports **SDG 11: Sustainable Cities and Communities**.
 
 Biz dünyadaki herhangi bir şehre uyarlanabilir 6 varlıklı PostGIS uyumlu bir şema kurduk:
 
-  erDiagram
-    CITY ||--o{ DISTRICT_OR_ZONE : contains
-    CITY ||--o{ STAKEHOLDER_USER : has
-    DISTRICT_OR_ZONE ||--o{ GREEN_SPACE : hosts
-    GREEN_SPACE ||--o{ ACCESS_POINT : provides
-    CITY ||--o{ SDG_METRIC_LOG : tracks
-    DISTRICT_OR_ZONE ||--o{ SDG_METRIC_LOG : measured_in
+<img width="7659" height="3587" alt="SDG Urban Green Space Metrics Model-2026-12-20-141839" src="https://github.com/user-attachments/assets/ad177da4-5298-4b5a-a2f4-52a3e8ac44c9" />
 
-    CITY {
-        int city_id PK
-        string city_name
-        string country_code
-        int default_srid
-        geometry boundary_geom
-    }
 
-    DISTRICT_OR_ZONE {
-        int zone_id PK
-        int city_id FK
-        string zone_name
-        int population
-        float area_sqkm
-        geometry geom
-    }
-
-    GREEN_SPACE {
-        int space_id PK
-        int zone_id FK
-        string name
-        string space_type
-        boolean is_accessible
-        string status
-        geometry geom
-    }
-
-    ACCESS_POINT {
-        int point_id PK
-        int space_id FK
-        boolean wheelchair_accessible
-        string entry_type
-        geometry geom
-    }
-
-    STAKEHOLDER_USER {
-        int user_id PK
-        int city_id FK
-        string full_name
-        string role
-        string organization
-    }
-
-    SDG_METRIC_LOG {
-        int log_id PK
-        int city_id FK
-        int zone_id FK
-        date calculated_date
-        float green_per_capita
-        float sdg_11_7_score
-    }
+  
 **3.3 Ek Diyagram 2: Class Diagram:**
 classDiagram
     class City {
