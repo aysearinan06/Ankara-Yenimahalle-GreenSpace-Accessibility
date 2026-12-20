@@ -14,6 +14,150 @@ This system directly supports **SDG 11: Sustainable Cities and Communities**.
 **Municipal Decision-Maker (Belediye Yöneticisi):** Şehir genelindeki SDG 11.7.1 skorlarını, tarihsel gelişimi ve engelli erişilebilirliği yüzdelerini inceleyip raporlar.
 **GIS / Data Manager (CBS / Veri Yöneticisi):** Farklı şehirlerin sınır, nüfus ve OpenStreetMap park verilerini sisteme yükler, doğrular ve günceller.
 **Citizen (Vatandaş):** Kendisine en yakın, açık ve engelli erişimine uygun kamusal yeşil alanı ve giriş noktalarını görüntüler.
+**3.2. ER Diyagramı (Entity-Relationship — 6 Varlık):**
+
+Biz dünyadaki herhangi bir şehre uyarlanabilir 6 varlıklı PostGIS uyumlu bir şema kurduk:
+
+  erDiagram
+    CITY ||--o{ DISTRICT_OR_ZONE : contains
+    CITY ||--o{ STAKEHOLDER_USER : has
+    DISTRICT_OR_ZONE ||--o{ GREEN_SPACE : hosts
+    GREEN_SPACE ||--o{ ACCESS_POINT : provides
+    CITY ||--o{ SDG_METRIC_LOG : tracks
+    DISTRICT_OR_ZONE ||--o{ SDG_METRIC_LOG : measured_in
+
+    CITY {
+        int city_id PK
+        string city_name
+        string country_code
+        int default_srid
+        geometry boundary_geom
+    }
+
+    DISTRICT_OR_ZONE {
+        int zone_id PK
+        int city_id FK
+        string zone_name
+        int population
+        float area_sqkm
+        geometry geom
+    }
+
+    GREEN_SPACE {
+        int space_id PK
+        int zone_id FK
+        string name
+        string space_type
+        boolean is_accessible
+        string status
+        geometry geom
+    }
+
+    ACCESS_POINT {
+        int point_id PK
+        int space_id FK
+        boolean wheelchair_accessible
+        string entry_type
+        geometry geom
+    }
+
+    STAKEHOLDER_USER {
+        int user_id PK
+        int city_id FK
+        string full_name
+        string role
+        string organization
+    }
+
+    SDG_METRIC_LOG {
+        int log_id PK
+        int city_id FK
+        int zone_id FK
+        date calculated_date
+        float green_per_capita
+        float sdg_11_7_score
+    }
+**3.3 Ek Diyagram 2: Class Diagram:**
+classDiagram
+    class City {
+        +int city_id
+        +String city_name
+        +String country_code
+        +int default_srid
+        +Polygon boundary_geom
+        +getTotalGreenArea() float
+        +calculateCitySDGScore() float
+    }
+
+    class DistrictOrZone {
+        +int zone_id
+        +String zone_name
+        +int population
+        +float area_sqkm
+        +Polygon geom
+        +calculateGreenPerCapita() float
+        +isWithin300m() boolean
+    }
+
+    class GreenSpace {
+        +int space_id
+        +String name
+        +String space_type
+        +boolean is_accessible
+        +String status
+        +Polygon geom
+        +updateStatus(newStatus) void
+    }
+
+    class AccessPoint {
+        +int point_id
+        +boolean wheelchair_accessible
+        +String entry_type
+        +Point geom
+        +checkInclusiveAccess() boolean
+    }
+
+    class StakeholderUser {
+        +int user_id
+        +String full_name
+        +String role
+        +String organization
+        +authenticate() boolean
+    }
+
+    class SDGMetricLog {
+        +int log_id
+        +Date calculated_date
+        +float green_per_capita
+        +float sdg_11_7_score
+        +exportReport() String
+    }
+
+    City "1" *-- "1..*" DistrictOrZone : contains
+    City "1" o-- "0..*" StakeholderUser : serves
+    DistrictOrZone "1" *-- "0..*" GreenSpace : hosts
+    GreenSpace "1" *-- "1..*" AccessPoint : has
+    DistrictOrZone "1" --> "0..*" SDGMetricLog : records
+
+**3.5: Ek Diyagram 3: Sequence Diagram:**
+sequenceDiagram
+    actor Planner as Urban Planner
+    participant UI as GIS Dashboard UI
+    participant API as Spatial Analysis Service
+    participant DB as PostGIS Database
+    participant Report as SDG Report Module
+
+    Planner->>UI: Request SDG 11.7.1 Report (city_id)
+    UI->>API: triggerAnalysis(city_id)
+    API->>DB: Query zones, green spaces & access points
+    DB-->>API: Return spatial geometries & population data
+    API->>API: Compute ST_DWithin (300m) & green per capita
+    API->>DB: INSERT results into SDG_METRIC_LOG
+    DB-->>API: Confirm log saved
+    API->>Report: Generate summary metrics
+    Report-->>UI: Return SDG 11.7.1 Report (JSON/PDF)
+    UI-->>Planner: Display map, scores & underserved zones
+
 
 **How our system contributes to measuring SDG 11.7.1:**
 1. Stores polygon geometries of urban administrative zones (`District_Or_Zone`) and green spaces (`Green_Space`) alongside population counts.
