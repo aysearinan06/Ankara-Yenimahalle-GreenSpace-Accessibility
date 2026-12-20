@@ -23,85 +23,10 @@ Biz dünyadaki herhangi bir şehre uyarlanabilir 6 varlıklı PostGIS uyumlu bir
 
   
 **3.3 Ek Diyagram 2: Class Diagram:**
-classDiagram
-    class City {
-        +int city_id
-        +String city_name
-        +String country_code
-        +int default_srid
-        +Polygon boundary_geom
-        +getTotalGreenArea() float
-        +calculateCitySDGScore() float
-    }
+<img width="1810" height="888" alt="gemini-mermaid" src="https://github.com/user-attachments/assets/66a234d9-c81b-46e5-8de0-2206dee8786e" />
 
-    class DistrictOrZone {
-        +int zone_id
-        +String zone_name
-        +int population
-        +float area_sqkm
-        +Polygon geom
-        +calculateGreenPerCapita() float
-        +isWithin300m() boolean
-    }
-
-    class GreenSpace {
-        +int space_id
-        +String name
-        +String space_type
-        +boolean is_accessible
-        +String status
-        +Polygon geom
-        +updateStatus(newStatus) void
-    }
-
-    class AccessPoint {
-        +int point_id
-        +boolean wheelchair_accessible
-        +String entry_type
-        +Point geom
-        +checkInclusiveAccess() boolean
-    }
-
-    class StakeholderUser {
-        +int user_id
-        +String full_name
-        +String role
-        +String organization
-        +authenticate() boolean
-    }
-
-    class SDGMetricLog {
-        +int log_id
-        +Date calculated_date
-        +float green_per_capita
-        +float sdg_11_7_score
-        +exportReport() String
-    }
-
-    City "1" *-- "1..*" DistrictOrZone : contains
-    City "1" o-- "0..*" StakeholderUser : serves
-    DistrictOrZone "1" *-- "0..*" GreenSpace : hosts
-    GreenSpace "1" *-- "1..*" AccessPoint : has
-    DistrictOrZone "1" --> "0..*" SDGMetricLog : records
-
-**3.5: Ek Diyagram 3: Sequence Diagram:**
-sequenceDiagram
-    actor Planner as Urban Planner
-    participant UI as GIS Dashboard UI
-    participant API as Spatial Analysis Service
-    participant DB as PostGIS Database
-    participant Report as SDG Report Module
-
-    Planner->>UI: Request SDG 11.7.1 Report (city_id)
-    UI->>API: triggerAnalysis(city_id)
-    API->>DB: Query zones, green spaces & access points
-    DB-->>API: Return spatial geometries & population data
-    API->>API: Compute ST_DWithin (300m) & green per capita
-    API->>DB: INSERT results into SDG_METRIC_LOG
-    DB-->>API: Confirm log saved
-    API->>Report: Generate summary metrics
-    Report-->>UI: Return SDG 11.7.1 Report (JSON/PDF)
-    UI-->>Planner: Display map, scores & underserved zones
+**3.4: Ek Diyagram 3: Sequence Diagram:**
+<img width="2298" height="1232" alt="gemini-mermaid (1)" src="https://github.com/user-attachments/assets/bb8d1da9-68c1-4830-a8b7-deee7b64716d" />
 
 
 **How our system contributes to measuring SDG 11.7.1:**
