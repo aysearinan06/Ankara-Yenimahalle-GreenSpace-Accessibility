@@ -31,3 +31,16 @@ Because the system is designed for global applicability, it adheres to internati
 * **FR3 (Accessibility Tracking):** Each green space must link to access points indicating whether wheelchair/inclusive entry is available.
 * **FR4 (SDG Calculation):** The system must compute per-capita green space and spatial proximity metrics via SQL/PostGIS queries.
 * **FR5 (Historical Monitoring):** Calculated indicator results must be archived over time to track progress toward UN SDG 11.7.1.
+
+## Literature Review (Scopus-Indexed Paper)
+
+**Reference:**
+Giuliani, G., Petri, E., Interwies, E., Vysna, V., Guigoz, Y., Ray, N., & Dickie, I. (2021). Modelling Accessibility to Urban Green Areas Using Open Earth Observations Data: A Novel Approach to Support the Urban SDG in Four European Cities. *Remote Sensing*, 13(3), 422. https://doi.org/10.3390/rs13030422
+
+**Summary of the Paper:**
+The study addresses the challenge of monitoring UN Sustainable Development Goal indicator **SDG 11.7.1** (*average share of the built-up area of cities that is open space for public use for all*) and the related EU indicator *"Share of urban population without green urban areas in their neighbourhood."* Because consistent, comparable data on public green spaces are lacking globally, the authors combine open satellite data (**Sentinel-2**) and crowdsourced data (**OpenStreetMap**) with **AccessMod** to model physical accessibility to urban green areas across four European cities. Their methodology demonstrates that combining open Earth Observation (EO) data with spatially disaggregated population data offers a consistent, low-cost, and scalable way to compare cities internationally.
+
+**How the Findings Are Utilized in Our System Design:**
+1. **Multi-City & Global Applicability:** Inspired by the paper's goal of enabling cross-city comparisons without relying solely on disparate local records, our database schema introduces a top-level `City` entity with global attributes (`city_id`, `country`, `default_srid`).
+2. **Public vs. Private & Openness Filtering:** The paper highlights the need to distinguish *publicly accessible* green spaces from private/closed ones. Accordingly, our `Green_Space` table includes an `is_accessible` flag and operational `status`, while the `Access_Point` table tracks `wheelchair_accessible` entry nodes.
+3. **Proximity Thresholds & Open Data Integration:** Reflecting the paper's spatial proximity analysis (such as the 300 m walking threshold noted in European urban statistics) and use of OpenStreetMap, our system integrates real-life OpenStreetMap park polygons and evaluates accessibility via PostGIS `ST_DWithin` queries.
