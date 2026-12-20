@@ -1,72 +1,33 @@
-# Ankara-Yenimahalle-GreenSpace-Accessibility
-GIS-Based Analysis of Population Density and Green Space Accessibility in Yenimahalle, Ankara
+# Global-Urban-Green-Space-Accessibility-GIS
 
-1. About The Project:
+## 2. Problem Definition
+Rapid urbanization worldwide creates unequal access to public green spaces (parks, urban forests, recreational squares). Many municipalities lack a standardized, scalable geospatial database to measure how close residents live to accessible green areas, whether those spaces support people with disabilities, and how green space per capita changes over time.
 
-This project aims to investigate the population density and spatial distribution of public green spaces in the Yenimahalle district of Ankara using Geographical Information Systems (GIS).
-Within the scope of the project, the population distributions of neighborhoods, the locations of parks and other public green spaces will be evaluated. Thus, it is aimed to identify residential areas that may have limited access to green areas.
-The main purpose of the study is to produce spatial analyses and maps that can contribute to sustainable city planning.
+Instead of building a city-specific tool limited to a single location (e.g., only Ankara), this project designs a **universal, multi-city geospatial engineering system**. By structuring the database with global reference fields (`city_id`, `country_code`, `default_srid`, `timezone`), the exact same schema and SQL analysis pipeline can be deployed for any city worldwide.
 
-2. The Purpose of the Project:
+## 3. Linkage with UN Sustainable Development Goals (SDGs)
+This system directly supports **SDG 11: Sustainable Cities and Communities**.
+* **Target 11.7:** *By 2030, provide universal access to safe, inclusive and accessible, green and public spaces, in particular for women and children, older persons and persons with disabilities.*
+* **Indicator 11.7.1:** *Average share of the built-up area of cities that is open space for public use for all, by sex, age and persons with disabilities.*
 
-The main objectives of the project are as follows:
-To examine the population density in Yenimahalle on a neighborhood basis.
-Mapping the locations and distribution of public green spaces.
-Evaluating the relationship between population distribution and green space distribution.
-Identifying areas where access to green spaces may be limited.
-Contributing to urban planning efforts through GIS-based analyses.
+**How our system contributes to measuring SDG 11.7.1:**
+1. Stores polygon geometries of urban administrative zones (`District_Or_Zone`) and green spaces (`Green_Space`) alongside population counts.
+2. Stores entry nodes (`Access_Point`) with wheelchair/disability accessibility flags.
+3. Automates the calculation of **green space per capita (m²/person)**, **proximity/accessibility coverage** (e.g., percentage of zones within 300 m / 500 m of an accessible park), and historical progress logs (`SDG_Metric_Log`).
 
-3. Sustainable Development Goals:
+## 4. Mini-World Description
+The mini-world represents an abstract, global municipal monitoring environment. Any city can be registered with its official boundary and coordinate reference system (EPSG code). Each city is divided into administrative zones (districts/neighborhoods) containing aggregated population statistics. Public green spaces are mapped within these zones along with their operational status (open, under maintenance, closed) and specific physical access points. Municipal planners, decision-makers, GIS data managers, and citizens interact with this system to monitor urban livability and guide infrastructure investments.
 
-The project is related to the United Nations Sustainable Development Goals.
-SDG 11 - Sustainable Cities and Communities
-It supports the increase of safe, inclusive and accessible public spaces and green spaces in cities.
-SDG 3 - Health and Quality of Life
-It deals with the importance of green areas in terms of physical activity, recreation and quality of life.
-SKA 15 - Terrestrial Life
-It draws attention to the protection of urban green spaces and the sustainability of the natural environment.
+## 5. Legal and Ethical Aspects
+Because the system is designed for global applicability, it adheres to international data privacy and open-data principles:
+* **Data Privacy & Protection (GDPR / KVKK Compliance):** The system strictly avoids storing Personally Identifiable Information (PII) of individual citizens. Population metrics are stored exclusively as **aggregated zone-level statistics** (e.g., total residents per neighborhood/grid), preventing location tracking of individuals.
+* **Open Data Licensing:** Real-world spatial datasets used in the system (such as OpenStreetMap park polygons) are integrated in compliance with their respective licenses (e.g., **ODbL — Open Database License**), with proper attribution maintained.
+* **Ethical Fairness & Inclusivity:** Tracking disability access (`wheelchair_accessible`) ensures that urban planning queries do not optimize only for total park area, but actively highlight underserved communities, elderly residents, and persons with disabilities.
+* **Data Integrity & Transparency:** All calculated SDG scores are logged with timestamps so decisions made by municipalities remain auditable and transparent.
 
-4. Working Area:
-
-His field of study is Yenimahalle district of Ankara province.
-It is planned to use the district's neighborhood boundaries, population information and public green space data in the analyses.
-
-5. Data to Be Used:
-
-It is planned to use the following data types in the project:
-Neighborhood boundaries and administrative boundaries
-Population data by neighborhood
-Park and public green space locations
-Geometries and surface areas of green areas
-Road and pedestrian transportation network if appropriate data is available
-The data will be obtained from official or open data sources in accordance with the accessibility and usage conditions Jul.
-
-6. Technologies to Be Used:
-
-QGIS: Editing, mapping, and analyzing spatial data.
-PostgreSQL / PostGIS: Storing and querying geographic data in a database.
-GitHub: Storage of project files and tracking of the project process.
-
-7. Planned Analyses:
-
-Mapping the boundaries of Yenimahalle neighborhood.
-Calculating neighborhood population densities.
-Mapping public green spaces.
-Analyzing the spatial distribution of green spaces.
-Evaluation of distances between residential areas and green spaces.
-Identifying regions that may have restricted access.
-Presenting analysis results through thematic maps.
-
-8. Legal and Ethical Principles:
-
-The data will be obtained from sources that comply with legal usage conditions.
-The sources of the data sets used will be stated.
-Personal data that could identify individuals will not be used.
-The Personal Data Protection Law (KVKK) will be taken into account.
-The analysis results will be evaluated impartially.
-The data deficiency and limitations of the analysis methods will be reported.
-
-9. Expected Results:
-
-At the end of the project, it is expected that thematic maps showing the population density and distribution of green areas in Yenimahalle district will be created.
-In addition, it is aimed to identify the regions whose access to green areas may be limited and to evaluate these regions in terms of urban planning.
+## 6. High-Level System Requirements (I)
+* **FR1 (Multi-City Support):** The database must support multiple cities across different countries and coordinate systems (`SRID`).
+* **FR2 (Spatial Representation):** Administrative zones, city boundaries, and green spaces must be stored as spatial polygons; access points as spatial points.
+* **FR3 (Accessibility Tracking):** Each green space must link to access points indicating whether wheelchair/inclusive entry is available.
+* **FR4 (SDG Calculation):** The system must compute per-capita green space and spatial proximity metrics via SQL/PostGIS queries.
+* **FR5 (Historical Monitoring):** Calculated indicator results must be archived over time to track progress toward UN SDG 11.7.1.
