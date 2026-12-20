@@ -9,6 +9,11 @@ Instead of building a city-specific tool limited to a single location (e.g., onl
 This system directly supports **SDG 11: Sustainable Cities and Communities**.
 * **Target 11.7:** *By 2030, provide universal access to safe, inclusive and accessible, green and public spaces, in particular for women and children, older persons and persons with disabilities.*
 * **Indicator 11.7.1:** *Average share of the built-up area of cities that is open space for public use for all, by sex, age and persons with disabilities.*
+**3.1. Aktörler (Stakeholders) ve Sistemi Nasıl Kullanacakları:**
+**Urban Planner (Şehir Plancısı):** Yeni park ve yeşil alan yatırımlarına karar vermek için 300 m / 500 m yürüme mesafesi erişilebilirlik açıklarını ve kişi başına düşen yeşil alan oranlarını sorgular.
+**Municipal Decision-Maker (Belediye Yöneticisi):** Şehir genelindeki SDG 11.7.1 skorlarını, tarihsel gelişimi ve engelli erişilebilirliği yüzdelerini inceleyip raporlar.
+**GIS / Data Manager (CBS / Veri Yöneticisi):** Farklı şehirlerin sınır, nüfus ve OpenStreetMap park verilerini sisteme yükler, doğrular ve günceller.
+**Citizen (Vatandaş):** Kendisine en yakın, açık ve engelli erişimine uygun kamusal yeşil alanı ve giriş noktalarını görüntüler.
 
 **How our system contributes to measuring SDG 11.7.1:**
 1. Stores polygon geometries of urban administrative zones (`District_Or_Zone`) and green spaces (`Green_Space`) alongside population counts.
